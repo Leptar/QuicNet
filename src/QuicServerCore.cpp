@@ -12,7 +12,7 @@
 namespace quicnet {
 
     static int alpn_select_cb(SSL *ssl, const uint8_t **out, uint8_t *outlen, const uint8_t *in, unsigned int inlen, void *arg) {
-        static const uint8_t alpn_proto[] = "godot-quic";
+        static const uint8_t alpn_proto[] = "quic";
         for (unsigned int i = 0; i < inlen;) {
             uint8_t len = in[i++];
             if (len == sizeof(alpn_proto) - 1 && memcmp(&in[i], alpn_proto, len) == 0) {

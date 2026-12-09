@@ -168,7 +168,7 @@ QuicConnection::QuicConnection(bool p_is_server, SSL_CTX *ssl_ctx,
         ngtcp2_conn_server_new(&connection, &dcid, &scid, &path, NGTCP2_PROTO_VER_V1, &callbacks, &settings, &params, nullptr, this);
     } else {
         SSL_set_connect_state(ssl);
-        static const uint8_t alpn_proto[] = "\x0agodot-quic";
+        static const uint8_t alpn_proto[] = "\x04quic";
         SSL_set_alpn_protos(ssl, alpn_proto, sizeof(alpn_proto) - 1);
         SSL_set_tlsext_host_name(ssl, "host");
 

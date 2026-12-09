@@ -9,7 +9,7 @@ Designed for real-time applications and game networking, `QuicNet` provides a cl
 - **Pure C++ Core (`namespace quicnet`)** — No engine or framework dependencies; easy to embed as a Git submodule.
 - **Unreliable Datagrams (RFC 9221)** — Low-latency delivery with PMTU-safe payload sizing (`get_max_datagram_payload()`).
 - **Reliable Streams** — Length-prefixed message framing with per-stream reassembly and congestion-aware outbound queuing.
-- **TLS 1.3 Encryption** — Powered by BoringSSL with custom ALPN negotiation (`godot-quic`).
+- **TLS 1.3 Encryption** — Powered by BoringSSL with custom ALPN negotiation (`quic`).
 - **Zero-Copy Send API** — Accepts raw `(const uint8_t* data, size_t len)` buffers directly.
 - **Cross-Platform** — Supports Windows (Winsock2) and Linux (POSIX sockets).
 - **SCons Ready** — Includes a reusable `SConscript` for drop-in integration into SCons-based projects (e.g., GDExtension).
