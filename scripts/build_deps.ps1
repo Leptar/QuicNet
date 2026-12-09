@@ -12,8 +12,11 @@ $BoringSslBuild = Join-Path $BoringSslDir "build_win"
 $Ngtcp2Dir = Join-Path $RootDir "thirdparty\ngtcp2"
 $Ngtcp2Build = Join-Path $Ngtcp2Dir "build_win"
 
-Write-Host "=== [1/2] Building BoringSSL ($Config) ===" -ForegroundColor Cyan
-cmake -S $BoringSslDir -B $BoringSslBuild -G $Generator -A $Arch -DBUILD_TESTING=OFF
+Write-Host "=== [1/2] Building BoringSSL ($Config, /MT) ===" -ForegroundColor Cyan
+cmake -S $BoringSslDir -B $BoringSslBuild -G $Generator -A $Arch `
+    -DCMAKE_POLICY_DEFAULT_CMP0091=NEW `
+    -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
+    -DBUILD_TESTING=OFF
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 cmake --build $BoringSslBuild --config $Config --target ssl crypto --parallel
@@ -26,8 +29,10 @@ if (-not (Test-Path $SslLib)) {
     $CryptoLib = Join-Path $BoringSslBuild "crypto\$Config\crypto.lib"
 }
 
-Write-Host "=== [2/2] Building ngtcp2 + ngtcp2_crypto_boringssl ($Config) ===" -ForegroundColor Cyan
+Write-Host "=== [2/2] Building ngtcp2 + ngtcp2_crypto_boringssl ($Config, /MT) ===" -ForegroundColor Cyan
 cmake -S $Ngtcp2Dir -B $Ngtcp2Build -G $Generator -A $Arch `
+    -DCMAKE_POLICY_DEFAULT_CMP0091=NEW `
+    -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
     -DENABLE_BORINGSSL=ON `
     -DENABLE_OPENSSL=OFF `
     -DENABLE_SHARED_LIB=OFF `
