@@ -1,0 +1,29 @@
+# Build outputs
+build/
+build_win/
+build_linux/
+*.obj
+*.o
+*.lib
+*.a
+*.dll
+*.so
+*.dylib
+*.pdb
+*.ilk
+*.exp
+.sconsign.dblite
+compile_commands.json
+
+# IDE / Editor
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+
+# OS
+.DS_Store
+Thumbs.db
